@@ -1,0 +1,518 @@
+// Data, translations, materials, steps for the Renovatie Totaal DIY app.
+// Exports to window so other Babel scripts can use it.
+
+const TRANSLATIONS = {
+  nl: {
+    tagline: "Zelf isoleren, goed gedaan.",
+    appName: "DIY Dakisolatie",
+    navStart: "Start",
+    navMateriaal: "Materiaal",
+    navAfmetingen: "Berekenen",
+    navGereedschap: "Gereedschap",
+    navStappen: "Stappen",
+    navMateriaallijst: "Materiaallijst",
+    navInfo: "Rc & subsidie",
+    navContact: "Contact",
+    helpBar: "Lukt het niet? Wij helpen.",
+    next: "Volgende stap",
+    back: "Terug",
+    selectFirst: "Maak eerst een keuze",
+    yourChoice: "Jouw keuze",
+
+    // Start
+    startHeroEyebrow: "Door vakmensen uit Utrecht",
+    startHeroTitle: "Een vakman naast je,\ndie rustig uitlegt wat je moet doen.",
+    startHeroBody:
+      "Stap voor stap je dak isoleren met natuurlijke materialen. We rekenen mee, leggen het uit en sturen je een complete boodschappenlijst.",
+    startChooseRoof: "Welk dak wil je isoleren?",
+    startChooseRoofSub: "Kies een daktype om te beginnen. Je kunt altijd terug.",
+    startMetric1: "Vrij & gratis",
+    startMetric1Sub: "Geen account, geen gedoe.",
+    startMetric2: "Bio-based eerst",
+    startMetric2Sub: "Hennep, vlas, houtvezel.",
+    startMetric3: "Rc + subsidie",
+    startMetric3Sub: "Direct berekend voor jouw opbouw.",
+
+    roof_hellend: { name: "Hellend dak", sub: "Binnenzijde, tussen of onder de spanten." },
+    roof_plat: { name: "Plat dak", sub: "Binnenzijde, onder een houten of betonnen plaat." },
+    roof_kapel: { name: "Dakkapel", sub: "Zijwanden, plafond en frontdeel van een kapel." },
+    roof_knieschot: { name: "Knieschot", sub: "Kleine wand tussen vloer en hellend dak." },
+
+    // Material screen
+    matTitle: "Kies je isolatiemateriaal",
+    matSub:
+      "Allemaal bio-based, dampdoorlatend en CO₂-arm. We tonen Rc-waarde per laag en eigenschappen. Wat past bij jouw klus?",
+    matCatLoose: "Losse isolatieplaten",
+    matCatLooseSub: "Plaatsen tussen of onder spanten. Vraagt een afwerklaag.",
+    matCatIntegrated: "Geïntegreerde systemen",
+    matCatIntegratedSub: "Isolatie + directe afwerkplaat in één. Sneller klaar.",
+    matRcLabel: "Rc per laag",
+    matThickLabel: "Diktes",
+    matBioBased: "Bio-based",
+    matVaporOpen: "Dampopen",
+    matFireB: "Brandklasse B-s1,d0",
+    matRecycled: "Hergebruikt",
+    matLocal: "Lokaal NL",
+    matRenewable: "Hernieuwbaar",
+
+    // Dimensions
+    dimTitle: "Afmetingen & laagopbouw",
+    dimSub:
+      "Vul de afmetingen van je dakvlak in. We rekenen direct uit hoeveel m², hoeveel platen en welke Rc-waarde je krijgt.",
+    dimWidth: "Breedte dakvlak",
+    dimLength: "Lengte dakvlak",
+    dimLayers: "Aantal lagen",
+    dimLayersSub: "Of stel een Rc-doel in en wij rekenen lagen uit.",
+    dimRcTarget: "Rc-doel",
+    dimBouwbesluit: "Bouwbesluit 2021 (dak)",
+    dimBouwbesluitOk: "Voldoet — minimaal Rc 4,5 m²K/W bereikt.",
+    dimBouwbesluitNo: "Nog niet — verhoog dikte of voeg een laag toe.",
+    dimResultsTitle: "Resultaat",
+    dimM2Needed: "Materiaal benodigd",
+    dimSheets: "Aantal platen",
+    dimWaste: "incl. 10% snijverlies",
+    dimRcTotal: "Rc-waarde opbouw",
+    dimSubsidy: "Mogelijke subsidie",
+    dimSubsidyIsde: "ISDE — €4 per m² per laag",
+    dimSubsidyMun: "Gemeentelijke premie",
+    dimCheckMun: "Controleer uw gemeente",
+    proceedTools: "Door naar gereedschap",
+
+    // Tools
+    toolsTitle: "Gereedschap & voorbereiding",
+    toolsSub: "Vink af wat je hebt. We laten zien wat je nog mist.",
+    toolsSafetyTitle: "Veilig werken",
+    toolsSafetyBody:
+      "Bio-based platen zijn vriendelijk in gebruik, maar werk altijd met stofmasker P2, controleer de ventilatiespouw onder de pannen en gebruik gekeurd klimmateriaal. Bij twijfel: vraag ons even.",
+    toolsReady: "Klaar om te starten",
+    toolsMissing: "{n} ontbreekt",
+    proceedSteps: "Door naar de plaatsing",
+
+    // Steps
+    stepsTitle: "Stap-voor-stap plaatsing",
+    stepsOf: "Stap {n} van {t}",
+    stepsVideo: "Video volgt",
+    stepsCommonMistake: "Veelgemaakte fout",
+    stepsDone: "Stap voltooid",
+    stepsCompleted: "Voltooid",
+    stepsAllDone: "Alle stappen voltooid",
+    stepsAllDoneSub:
+      "Goed gedaan. Tijd voor een eindcontrole en, als alles netjes is, de afwerking. We sturen je nu de materiaallijst.",
+    proceedShop: "Bekijk materiaallijst",
+
+    // Shopping list
+    shopTitle: "Jouw materiaallijst",
+    shopSub: "Automatisch gegenereerd op basis van jouw daktype, materiaal en afmetingen.",
+    shopExportPdf: "Download als PDF",
+    shopShareWa: "Stuur via WhatsApp",
+    shopOrder: "Bestel direct bij ons",
+    shopOrderSub: "Levering binnen 3 werkdagen in heel Nederland.",
+    shopOrderCta: "Toevoegen aan winkelmand",
+    shopSubtotal: "Subtotaal",
+    shopBtw: "incl. 21% btw",
+    shopDelivery: "Bezorging",
+    shopDeliveryFree: "Gratis vanaf €250",
+
+    // Info
+    infoTitle: "Rc-waarde & subsidie",
+    infoRcWhatTitle: "Wat is Rc-waarde?",
+    infoRcWhatBody:
+      "De Rc-waarde geeft aan hoe goed een opbouw warmte tegenhoudt. Hoe hoger, hoe beter geïsoleerd. Voor een dak is sinds 2021 een Rc van 6,3 m²K/W de norm bij nieuwbouw, en minimaal 4,5 bij grondige renovatie.",
+    infoTableHead: { material: "Materiaal", thickness: "Dikte", rc: "Rc per laag" },
+    infoSubsidyTitle: "Subsidiemogelijkheden",
+    infoSubsidyIsde: "ISDE (landelijk)",
+    infoSubsidyIsdeBody:
+      "€4 per m² per laag dakisolatie bij ten minste 2 maatregelen of bij een isolatiedikte met Rd ≥ 3,5 m²K/W. Aanvragen via rvo.nl tot 24 maanden na uitvoering.",
+    infoSubsidyMun: "Gemeentelijke regelingen",
+    infoSubsidyMunBody:
+      "Veel gemeenten hebben een eigen duurzaamheidspremie of -lening. Bedragen variëren sterk. Vraag het ons of kijk op de site van uw gemeente.",
+    infoSubsidyMon: "Duurzame Monumenten-Lening",
+    infoSubsidyMonBody:
+      "Voor rijksmonumenten en gemeentelijke monumenten. Lage rente, lange looptijd. Niet voor reguliere woningen.",
+    infoDisclaimer:
+      "Subsidieregelingen wijzigen. Controleer altijd de actuele voorwaarden via de website van uw gemeente of rvo.nl.",
+
+    // Contact
+    contactTitle: "Lukt het niet? Wij helpen.",
+    contactSub:
+      "We zijn een team van vakmensen uit Utrecht. Bel ons, app ons of laat ons het hele klusje voor u doen. Geen verkooppraat, gewoon advies.",
+    contactCall: "Bel ons direct",
+    contactCallHours: "Ma–vr 8:00–17:30",
+    contactWhatsapp: "Stuur een appje",
+    contactWhatsappSub: "Bijvoorbeeld een foto van je dak.",
+    contactEmail: "Mail ons",
+    contactEmailSub: "Reactie binnen 1 werkdag.",
+    contactProTitle: "Laat ons het voor u doen",
+    contactProBody:
+      "Soms is een dak te complex, of heb je gewoon geen tijd. Onze monteurs plaatsen jouw bio-based isolatie netjes en CO₂-vrij. Vraag een offerte aan — je zit nergens aan vast.",
+    contactProCta: "Offerte aanvragen",
+    contactFormName: "Naam",
+    contactFormPhone: "Telefoon",
+    contactFormMessage: "Waar loop je tegenaan?",
+    contactFormSend: "Stuur bericht",
+
+    // Common
+    fields_required: "Velden invullen",
+    of: "van",
+    minutes: "min lezen",
+    perPack: "per pak",
+    perSheet: "per plaat",
+    layers: "lagen",
+    layer: "laag",
+    m2: "m²",
+    sheets: "platen",
+    packs: "pakken",
+    rolls: "rollen",
+    kg: "kg",
+    free: "Gratis",
+  },
+
+  en: {
+    tagline: "Insulate it right, yourself.",
+    appName: "DIY Roof Insulation",
+    navStart: "Start",
+    navMateriaal: "Material",
+    navAfmetingen: "Calculate",
+    navGereedschap: "Tools",
+    navStappen: "Steps",
+    navMateriaallijst: "Shopping list",
+    navInfo: "Rc & subsidy",
+    navContact: "Contact",
+    helpBar: "Stuck? We'll help.",
+    next: "Next step",
+    back: "Back",
+    selectFirst: "Make a choice first",
+    yourChoice: "Your choice",
+
+    startHeroEyebrow: "By craftspeople from Utrecht",
+    startHeroTitle: "A craftsman beside you,\ncalmly explaining what to do.",
+    startHeroBody:
+      "Step by step, insulate your roof with natural materials. We calculate, explain, and give you a complete shopping list.",
+    startChooseRoof: "Which roof are you insulating?",
+    startChooseRoofSub: "Pick a roof type to start. You can always go back.",
+    startMetric1: "Free & open",
+    startMetric1Sub: "No account, no fuss.",
+    startMetric2: "Bio-based first",
+    startMetric2Sub: "Hemp, flax, wood fibre.",
+    startMetric3: "Rc + subsidy",
+    startMetric3Sub: "Calculated for your build-up.",
+
+    roof_hellend: { name: "Pitched roof", sub: "Inside, between or below the rafters." },
+    roof_plat: { name: "Flat roof", sub: "Inside, beneath a timber or concrete deck." },
+    roof_kapel: { name: "Dormer", sub: "Side walls, ceiling and front of a dormer." },
+    roof_knieschot: { name: "Knee wall", sub: "Small wall between floor and pitched roof." },
+
+    matTitle: "Pick your insulation material",
+    matSub:
+      "All bio-based, vapour-open, low-carbon. Rc per layer and properties shown. What suits your job?",
+    matCatLoose: "Loose insulation panels",
+    matCatLooseSub: "Place between or below rafters. Needs a finishing board.",
+    matCatIntegrated: "Integrated systems",
+    matCatIntegratedSub: "Insulation + finishing board in one. Faster.",
+    matRcLabel: "Rc per layer",
+    matThickLabel: "Thicknesses",
+    matBioBased: "Bio-based",
+    matVaporOpen: "Vapour-open",
+    matFireB: "Fire class B-s1,d0",
+    matRecycled: "Recycled",
+    matLocal: "Local NL",
+    matRenewable: "Renewable",
+
+    dimTitle: "Dimensions & layer build-up",
+    dimSub:
+      "Enter your roof's dimensions. We calculate m², packs needed, and the resulting Rc value live.",
+    dimWidth: "Roof width",
+    dimLength: "Roof length",
+    dimLayers: "Number of layers",
+    dimLayersSub: "Or set an Rc target — we'll compute the layers.",
+    dimRcTarget: "Rc target",
+    dimBouwbesluit: "Dutch Building Decree 2021",
+    dimBouwbesluitOk: "Compliant — at least Rc 4.5 m²K/W reached.",
+    dimBouwbesluitNo: "Not yet — increase thickness or add a layer.",
+    dimResultsTitle: "Result",
+    dimM2Needed: "Material needed",
+    dimSheets: "Number of panels",
+    dimWaste: "incl. 10% cutting waste",
+    dimRcTotal: "Rc of build-up",
+    dimSubsidy: "Possible subsidy",
+    dimSubsidyIsde: "ISDE — €4 per m² per layer",
+    dimSubsidyMun: "Municipal grant",
+    dimCheckMun: "Check your municipality",
+    proceedTools: "On to tools",
+
+    toolsTitle: "Tools & preparation",
+    toolsSub: "Tick off what you have. We'll show what's still missing.",
+    toolsSafetyTitle: "Work safely",
+    toolsSafetyBody:
+      "Bio-based panels are friendly to handle, but always wear a P2 dust mask, check the ventilation gap below the tiles and use certified climbing gear. In doubt: ask us.",
+    toolsReady: "Ready to start",
+    toolsMissing: "{n} missing",
+    proceedSteps: "Begin installation",
+
+    stepsTitle: "Step-by-step installation",
+    stepsOf: "Step {n} of {t}",
+    stepsVideo: "Video coming",
+    stepsCommonMistake: "Common mistake",
+    stepsDone: "Mark step complete",
+    stepsCompleted: "Completed",
+    stepsAllDone: "All steps complete",
+    stepsAllDoneSub:
+      "Well done. Time for a final check and, if all is tidy, the finishing layer. We'll send the shopping list now.",
+    proceedShop: "See shopping list",
+
+    shopTitle: "Your shopping list",
+    shopSub: "Auto-generated from your roof type, material and dimensions.",
+    shopExportPdf: "Download as PDF",
+    shopShareWa: "Share via WhatsApp",
+    shopOrder: "Order directly from us",
+    shopOrderSub: "Delivery within 3 working days, anywhere in the Netherlands.",
+    shopOrderCta: "Add to basket",
+    shopSubtotal: "Subtotal",
+    shopBtw: "incl. 21% VAT",
+    shopDelivery: "Delivery",
+    shopDeliveryFree: "Free over €250",
+
+    infoTitle: "Rc value & subsidies",
+    infoRcWhatTitle: "What is the Rc value?",
+    infoRcWhatBody:
+      "The Rc value tells you how well an assembly resists heat loss. Higher = better insulated. The Dutch norm for a renovated roof is at least Rc 4.5 m²K/W; new builds require Rc 6.3.",
+    infoTableHead: { material: "Material", thickness: "Thickness", rc: "Rc per layer" },
+    infoSubsidyTitle: "Available subsidies",
+    infoSubsidyIsde: "ISDE (national)",
+    infoSubsidyIsdeBody:
+      "€4 per m² per layer of roof insulation when combined with another measure or when Rd ≥ 3.5 m²K/W. Apply via rvo.nl within 24 months.",
+    infoSubsidyMun: "Municipal schemes",
+    infoSubsidyMunBody:
+      "Many Dutch municipalities offer a sustainability grant or loan. Amounts vary widely. Ask us or check your municipality's website.",
+    infoSubsidyMon: "Sustainable Monuments Loan",
+    infoSubsidyMonBody:
+      "For listed national or municipal monuments. Low interest, long term. Not for regular homes.",
+    infoDisclaimer:
+      "Subsidy schemes change. Always check the current conditions on your municipality's website or rvo.nl.",
+
+    contactTitle: "Stuck? We'll help.",
+    contactSub:
+      "We're a team of craftspeople from Utrecht. Call, message, or have us do the whole job. No sales talk, just advice.",
+    contactCall: "Call us",
+    contactCallHours: "Mon–Fri 8:00–17:30",
+    contactWhatsapp: "WhatsApp us",
+    contactWhatsappSub: "A photo of your roof is fine.",
+    contactEmail: "Email us",
+    contactEmailSub: "Reply within 1 working day.",
+    contactProTitle: "Let us do it for you",
+    contactProBody:
+      "Sometimes a roof is too complex, or you just don't have the time. Our installers place your bio-based insulation tidily and CO₂-free. Ask for a quote — no obligation.",
+    contactProCta: "Request a quote",
+    contactFormName: "Name",
+    contactFormPhone: "Phone",
+    contactFormMessage: "What are you stuck on?",
+    contactFormSend: "Send message",
+
+    fields_required: "Please fill in fields",
+    of: "of",
+    minutes: "min read",
+    perPack: "per pack",
+    perSheet: "per panel",
+    layers: "layers",
+    layer: "layer",
+    m2: "m²",
+    sheets: "panels",
+    packs: "packs",
+    rolls: "rolls",
+    kg: "kg",
+    free: "Free",
+  },
+};
+
+const ROOF_TYPES = [
+  { id: 'hellend', icon: 'pitched' },
+  { id: 'plat', icon: 'flat' },
+  { id: 'kapel', icon: 'dormer' },
+  { id: 'knieschot', icon: 'knee' },
+];
+
+// Materials. Rc/cm is per centimetre of thickness, simplified.
+// For each material we list 1-3 typical thicknesses with calculated Rc.
+const MATERIALS = [
+  {
+    id: 'houtvezel',
+    category: 'loose',
+    name: 'Houtvezelplaat',
+    nameEn: 'Wood fibre board',
+    blurb: 'Stevige, dampopen houtvezel. Goede buffer tegen zomerwarmte.',
+    blurbEn: 'Stiff, vapour-open wood fibre. Excellent buffer against summer heat.',
+    color: '#A77A4A',
+    tags: ['bio', 'vapor', 'renewable'],
+    densityKgM3: 140,
+    lambda: 0.038,
+    thicknesses: [60, 80, 100, 140],
+    pricePerM2: 18.5,
+    sheet: { w: 1.20, h: 0.60 }, // m
+    sheetsPerPack: 10,
+  },
+  {
+    id: 'isovlas',
+    category: 'loose',
+    name: 'Isovlas',
+    nameEn: 'Isovlas (flax)',
+    blurb: 'Vlasvezel uit Nederland en België. Licht, soepel, prettig om te plaatsen.',
+    blurbEn: 'Flax fibre from NL and BE. Light, supple, pleasant to install.',
+    color: '#C9A87A',
+    tags: ['bio', 'vapor', 'local'],
+    densityKgM3: 30,
+    lambda: 0.039,
+    thicknesses: [80, 120, 160, 200],
+    pricePerM2: 16.0,
+    sheet: { w: 1.20, h: 0.60 },
+    sheetsPerPack: 6,
+  },
+  {
+    id: 'gramitherm',
+    category: 'loose',
+    name: 'Gramitherm',
+    nameEn: 'Gramitherm (grass)',
+    blurb: 'Grasvezel uit reststromen. CO₂-negatief, dampopen, comfortabel.',
+    blurbEn: 'Grass-fibre from residual streams. Carbon-negative, vapour-open.',
+    color: '#7A8B5A',
+    tags: ['bio', 'vapor', 'renewable'],
+    densityKgM3: 40,
+    lambda: 0.040,
+    thicknesses: [80, 120, 140, 180],
+    pricePerM2: 17.5,
+    sheet: { w: 1.20, h: 0.60 },
+    sheetsPerPack: 5,
+  },
+  {
+    id: 'pif-biobased',
+    category: 'loose',
+    name: 'PIF Biobased',
+    nameEn: 'PIF Bio-based',
+    blurb: 'Plantaardige plaat met hoge isolatiewaarde per cm. Geschikt voor smalle spanten.',
+    blurbEn: 'Plant-based panel with high R per cm. Great for shallow rafters.',
+    color: '#94734A',
+    tags: ['bio', 'vapor', 'fire'],
+    densityKgM3: 90,
+    lambda: 0.034,
+    thicknesses: [40, 60, 80, 100],
+    pricePerM2: 22.0,
+    sheet: { w: 1.20, h: 0.60 },
+    sheetsPerPack: 8,
+  },
+  {
+    id: 'pif-isofast',
+    category: 'integrated',
+    name: 'PIF ISOFAST',
+    nameEn: 'PIF ISOFAST',
+    blurb: 'Isolatie + afwerking in één paneel. Tong-en-groef, sneller klaar.',
+    blurbEn: 'Insulation + finishing in one panel. Tongue-and-groove. Faster.',
+    color: '#B58A5A',
+    tags: ['bio', 'integrated', 'fire'],
+    densityKgM3: 110,
+    lambda: 0.034,
+    thicknesses: [80, 100, 140],
+    pricePerM2: 38.0,
+    sheet: { w: 2.40, h: 0.60 },
+    sheetsPerPack: 4,
+  },
+  {
+    id: 'isovlas-reno-tg',
+    category: 'integrated',
+    name: 'Isovlas Reno TG',
+    nameEn: 'Isovlas Reno TG',
+    blurb: 'Vlas-kern met afwerkplaat. Klikt direct op spanten — geen aparte gipsplaat nodig.',
+    blurbEn: 'Flax core with finishing board. Clicks onto rafters — no separate plasterboard.',
+    color: '#D4B989',
+    tags: ['bio', 'integrated', 'local'],
+    densityKgM3: 55,
+    lambda: 0.038,
+    thicknesses: [80, 120, 160],
+    pricePerM2: 34.5,
+    sheet: { w: 2.40, h: 0.60 },
+    sheetsPerPack: 4,
+  },
+];
+
+const TOOLS = [
+  { id: 'tape', icon: 'tape' },
+  { id: 'knife', icon: 'knife' },
+  { id: 'mask', icon: 'mask' },
+  { id: 'gloves', icon: 'gloves' },
+  { id: 'clamps', icon: 'clamps' },
+  { id: 'ladder', icon: 'ladder' },
+  { id: 'foil', icon: 'foil' },
+];
+const TOOLS_NL = {
+  tape: { name: 'Meetlint', sub: 'Minimaal 5 meter, met houvast.' },
+  knife: { name: 'Handmes of cirkelzaag', sub: 'Voor het op maat snijden van platen.' },
+  mask: { name: 'Stofmasker P2', sub: 'Verplicht bij alle bio-based platen.' },
+  gloves: { name: 'Werkhandschoenen', sub: 'Stevig, niet glad.' },
+  clamps: { name: 'Klemmen of spouwankers', sub: 'Afhankelijk van het systeem.' },
+  ladder: { name: 'Ladder of steiger', sub: 'Gekeurd, op vlakke ondergrond.' },
+  foil: { name: 'Dampremmende folie', sub: 'Alleen bij meerlaagse opbouw zonder dampopen afwerking.' },
+};
+const TOOLS_EN = {
+  tape: { name: 'Tape measure', sub: 'At least 5 m, with a lock.' },
+  knife: { name: 'Knife or circular saw', sub: 'For cutting panels to size.' },
+  mask: { name: 'P2 dust mask', sub: 'Required for all bio-based panels.' },
+  gloves: { name: 'Work gloves', sub: 'Sturdy, non-slip.' },
+  clamps: { name: 'Clamps or wall ties', sub: 'Depending on the chosen system.' },
+  ladder: { name: 'Ladder or scaffold', sub: 'Certified, on level ground.' },
+  foil: { name: 'Vapour-retarding foil', sub: 'Only with multi-layer assemblies that lack vapour-open finishing.' },
+};
+
+// Step definitions per build-up type
+const STEPS_LOOSE_NL = [
+  { title: 'Dakoppervlak inspecteren', body: 'Controleer spanten op rot, scheuren of vocht. Maak alles stofvrij. Lekkages? Eerst herstellen, dan pas isoleren.', mistake: 'Beginnen met isoleren terwijl er nog vocht zit — dat gaat schimmelen.' },
+  { title: 'Ventilatiespouw controleren', body: 'Onder de pannen moet een spouw van minstens 30 mm zitten. Pannen mogen niet luchtdicht zijn — anders gaat het rotten.', mistake: 'De ventilatiespouw dichtdrukken met isolatie. Hou altijd lucht achter de pannen.' },
+  { title: 'Dampremmende folie aanbrengen', body: 'Alleen bij meerlaagse opbouw zonder dampopen afwerking. Plak de folie luchtdicht aan elkaar met dubbelzijdige folietape.', mistake: 'Naden niet luchtdicht plakken — koude lekken en condens zijn het gevolg.' },
+  { title: 'Eerste isolatielaag inpassen', body: 'Snij platen 5 mm groter dan de tussenruimte tussen de spanten, zodat ze klemvast zitten. Geen luchtspleten.', mistake: 'Te krap snijden waardoor de plaat doorzakt. Altijd 5 mm overmaat.' },
+  { title: 'Tweede laag dwars aanbrengen', body: 'Tweede laag onder de spanten, dwars op de eerste. Hiermee dek je de spanten (koudebrug) af.', mistake: 'Naden van beide lagen op dezelfde plek leggen — dan blijft er een koudebrug.' },
+  { title: 'Controleren op naden en kieren', body: 'Loop systematisch over het hele oppervlak. Druk waar nodig wat extra vezel in. Klein gaatje? Vul met losse vezel of plak dicht.', mistake: 'Snel willen afronden en kleine spleten over het hoofd zien. Een centimeter spleet halveert lokaal de Rc.' },
+  { title: 'Afwerklaag aanbrengen', body: 'Bevestig gipsplaat of OSB op de spanten. Schroeven op 30 cm afstand. Werk van boven naar beneden.', mistake: 'Direct met fijne gipsplaat werken zonder controle. Eerst de oppervlakte vlak en stevig.' },
+  { title: 'Eindcontrole', body: 'Loop het werk na: alle naden netjes? Geen koudebruggen? Folie heel? Maak foto’s voor je administratie en eventuele subsidieaanvraag.', mistake: 'Geen foto’s maken vóór de afwerking. Bij subsidie ben je dan je bewijs kwijt.' },
+];
+
+const STEPS_LOOSE_EN = [
+  { title: 'Inspect the roof surface', body: 'Check rafters for rot, cracks or moisture. Remove all dust. Leaks? Repair first, then insulate.', mistake: 'Insulating while there is still moisture — it will mould.' },
+  { title: 'Check the ventilation gap', body: 'There must be at least a 30 mm air gap below the tiles. Tiles must not be airtight, or the timber will rot.', mistake: 'Compressing the ventilation gap with insulation. Always leave air behind the tiles.' },
+  { title: 'Install vapour-retarding foil', body: 'Only for multi-layer assemblies without a vapour-open finish. Tape seams airtight with double-sided foil tape.', mistake: 'Not taping seams airtight — leads to cold leaks and condensation.' },
+  { title: 'Fit the first insulation layer', body: 'Cut panels 5 mm wider than the spacing between rafters so they sit pinched in place. No air gaps.', mistake: 'Cutting too tight, causing the panel to sag. Always 5 mm overage.' },
+  { title: 'Install second layer crosswise', body: 'Second layer below the rafters, perpendicular to the first. This covers the thermal bridge of the rafters.', mistake: 'Aligning seams of both layers — leaves a cold bridge.' },
+  { title: 'Inspect for seams and gaps', body: 'Walk over the entire surface systematically. Press in extra fibre where needed. Small hole? Fill with loose fibre or tape.', mistake: 'Rushing and missing small gaps. A 1 cm gap can halve the local Rc.' },
+  { title: 'Install finishing layer', body: 'Attach plasterboard or OSB onto the rafters. Screws every 30 cm. Work top-down.', mistake: 'Using fine plasterboard without checking the substrate. Make sure it is flat and firm first.' },
+  { title: 'Final check', body: 'Review the work: seams tidy? No cold bridges? Foil intact? Take photos for your records and any subsidy claim.', mistake: 'Not photographing before the finishing layer. You lose evidence for subsidies.' },
+];
+
+const STEPS_INT_NL = [
+  { title: 'Dakoppervlak inspecteren', body: 'Spanten controleren op rot en vocht. Stofvrij maken. Lekkages eerst herstellen.', mistake: 'Beginnen op een nog vochtige ondergrond.' },
+  { title: 'Ventilatiespouw controleren', body: 'Minstens 30 mm spouw onder de pannen. Niet luchtdicht maken.', mistake: 'Ventilatie blokkeren onder de pannen.' },
+  { title: 'Startprofiel bevestigen', body: 'Schroef het horizontale startprofiel waterpas vast langs de onderrand van het dakvlak. Hierop rust de eerste rij panelen.', mistake: 'Startprofiel niet waterpas zetten — alle volgende panelen scheef.' },
+  { title: 'Eerste paneel plaatsen en uitlijnen', body: 'Klik het eerste paneel in het startprofiel. Schroef de bovenkant in de spant. Houd 8 mm dilatatie aan tegen de muur.', mistake: 'Geen dilatatie aanhouden — paneel werkt en gaat bol staan.' },
+  { title: 'Panelen tong-en-groef aansluiten', body: 'Schuif elk volgend paneel in de groef van de vorige. Tik aan met een kunststof hamer — niet met staal.', mistake: 'Met een metalen hamer slaan: tand-en-groef beschadigt en de naad lekt.' },
+  { title: 'Randafwerking en naden dichten', body: 'Snij langs muren en hoeken, plak naden met dampopen tape. Plaats afwerklijst.', mistake: 'Geen dampopen tape gebruiken — sluit het bio-based systeem dicht.' },
+  { title: 'Eindcontrole', body: 'Loop alle naden na, druk lijsten aan, maak foto’s.', mistake: 'Niet documenteren vóór de afwerking.' },
+];
+const STEPS_INT_EN = [
+  { title: 'Inspect the roof surface', body: 'Check rafters for rot and moisture. Dust-free. Repair leaks first.', mistake: 'Starting on a still-damp substrate.' },
+  { title: 'Check the ventilation gap', body: 'At least 30 mm gap under the tiles. Do not seal airtight.', mistake: 'Blocking ventilation behind the tiles.' },
+  { title: 'Install starter profile', body: 'Screw the horizontal starter profile level along the lower edge of the roof. The first row sits on it.', mistake: 'Setting the starter profile out of level — every following panel is off.' },
+  { title: 'Place and align the first panel', body: 'Click the first panel into the starter profile. Screw the top edge into the rafter. Keep 8 mm expansion gap to the wall.', mistake: 'No expansion gap — the panel will buckle.' },
+  { title: 'Connect tongue-and-groove', body: 'Slide each next panel into the previous groove. Tap with a plastic hammer — never steel.', mistake: 'Using a steel hammer: tongue & groove damage means leaks.' },
+  { title: 'Edges and seams', body: 'Cut along walls and corners, tape seams with vapour-open tape. Place trim.', mistake: 'Using non-vapour-open tape — kills the bio-based system.' },
+  { title: 'Final check', body: 'Walk every seam, press trim home, take photos.', mistake: 'Not documenting before the finishing layer.' },
+];
+
+// Rc table for info screen
+const RC_TABLE = [
+  { material: 'Houtvezelplaat', thicknesses: [{ t: 60, rc: 1.6 }, { t: 100, rc: 2.6 }, { t: 140, rc: 3.7 }] },
+  { material: 'Isovlas', thicknesses: [{ t: 80, rc: 2.1 }, { t: 120, rc: 3.1 }, { t: 160, rc: 4.1 }] },
+  { material: 'Gramitherm', thicknesses: [{ t: 80, rc: 2.0 }, { t: 120, rc: 3.0 }, { t: 180, rc: 4.5 }] },
+  { material: 'PIF Biobased', thicknesses: [{ t: 40, rc: 1.2 }, { t: 80, rc: 2.4 }, { t: 100, rc: 2.9 }] },
+  { material: 'PIF ISOFAST', thicknesses: [{ t: 80, rc: 2.4 }, { t: 100, rc: 2.9 }, { t: 140, rc: 4.1 }] },
+  { material: 'Isovlas Reno TG', thicknesses: [{ t: 80, rc: 2.1 }, { t: 120, rc: 3.2 }, { t: 160, rc: 4.2 }] },
+];
+
+Object.assign(window, {
+  TRANSLATIONS, ROOF_TYPES, MATERIALS, TOOLS, TOOLS_NL, TOOLS_EN,
+  STEPS_LOOSE_NL, STEPS_LOOSE_EN, STEPS_INT_NL, STEPS_INT_EN, RC_TABLE,
+});
